@@ -1,10 +1,22 @@
 from fastapi import FastAPI,WebSocket,WebSocketDisconnect
 from mock_interview import chat_service
 from dotenv import load_dotenv
+from fastapi.middleware.cors import CORSMiddleware
 import os
 
 app=FastAPI()
 load_dotenv()
+
+
+
+# Configure CORS
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://aicareermentorfrontend.vercel.app","http://localhost:3000"],  
+    allow_credentials=True,
+    allow_methods=["*"],  
+    allow_headers=["*"],  
+)
 
 @app.websocket("/MockInterview")
 async def websocket_mockInterview(websocket:WebSocket):
