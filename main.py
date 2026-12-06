@@ -48,8 +48,8 @@ async def websocket_mockInterview(websocket:WebSocket):
            #chat_history.append(('assistant',response))
            print("Response generated.", flush=True)
 
-        await websocket.send_json({"sender":"ai",
-                                   "text":response})
+        await websocket.send_json({"role":"ai",
+                                   "content":response})
 
         
 
