@@ -24,19 +24,20 @@ async def websocket_mockInterview(websocket:WebSocket):
     await websocket.accept()
 
     #chat_history
-    chat_history=[('system','you are helpful chat assistant.You are also intelligent and experienced Interviwer')] 
+    #chat_history=[('system','you are helpful chat assistant.You are also intelligent and experienced Interviwer')] 
 
     try:
       while True:   
         #accept text send by the client
         data= await websocket.receive_json()
-        user_query=data.get("text","")
+        chat_history=data.get("text","")
+        print("got user query", flush=True)
 
-        if not user_query:
+        if not chat_history:
             continue
 
         #add query in chat history
-        chat_history.append(('user',user_query))
+        #chat_history.append(('user',user_query))
 
         #llm call
         response=chat_service(chat_history)
@@ -44,7 +45,8 @@ async def websocket_mockInterview(websocket:WebSocket):
         if response:
            #print("llm called, resp=",response)
            #add reponse in history
-           chat_history.append(('assistant',response))
+           #chat_history.append(('assistant',response))
+           print("Response generated.", flush=True)
 
         await websocket.send_json({"sender":"ai",
                                    "text":response})
@@ -53,6 +55,9 @@ async def websocket_mockInterview(websocket:WebSocket):
 
     except WebSocketDisconnect:
        print("connection closed by the client.")
+    except Exception as e:
+       print("Error in websocket connection:",str(e), flush=True)
+       await websocket.close()   
  
 from langchain_groq import ChatGroq
 groq_api_key=os.getenv("GROQ_API_KEY")
