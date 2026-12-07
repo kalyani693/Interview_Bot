@@ -24,7 +24,8 @@ async def websocket_mockInterview(websocket:WebSocket):
     await websocket.accept()
 
     #chat_history
-    #chat_history=[('system','you are helpful chat assistant.You are also intelligent and experienced Interviwer')] 
+    history=[{"role":'system',"content":'you are helpful chat assistant.You are also intelligent and experienced Interviewer.'
+    'take easy to moderate level interview of canditate. also answer adrupt questions if asked. end the interview with feedback.'}] 
 
     try:
       while True:   
@@ -39,8 +40,12 @@ async def websocket_mockInterview(websocket:WebSocket):
         #add query in chat history
         #chat_history.append(('user',user_query))
 
+        for mgs in chat_history[1:]:
+           history.append({"role":mgs["role"],"content":mgs["content"]})
+           
+
         #llm call
-        response=chat_service(chat_history)
+        response=chat_service(history)
 
         if response:
            #print("llm called, resp=",response)

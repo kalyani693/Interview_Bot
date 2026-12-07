@@ -30,8 +30,7 @@ def chat_service(chat_history):
         except Exception as e:
             raise HTTPException(status_code=500, detail="Error occurred while initializing the chat model")
 
-    clean_history=[{"role":msg["role"],"content":msg["content"]} for msg in chat_history]
-    
+
     #prompt
     #prompt=ChatPromptTemplate.from_messages(clean_history)
 
@@ -39,6 +38,6 @@ def chat_service(chat_history):
     chain= chat | parser    #replace chat with chat_groq
 
     #get response
-    response=chain.invoke(clean_history)
+    response=chain.invoke(chat_history)
 
     return response
